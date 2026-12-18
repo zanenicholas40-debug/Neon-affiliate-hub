@@ -14,3 +14,24 @@ Dispatches JSON lead captures and click telemetry to /api/subscribe and /api/tra
 Open your GitHub repository (Neon-affiliate-hub) or Vercel/Netlify project dashboard on your device.
 Replace index.html with the newly generated index-ai-automated.html from your Google Drive (renamed to index.html).
 Commit/deploy to trigger production publishing on Vercel or Netlify, then share traffic links using ?utm_source=tiktok&goal=streaming or ?ai=streaming+under+100.
+Neon Affiliate Hub — Deployment & AI Automation Setup
+1\. Ready-to-Deploy Production index.html
+Saved to Google Drive: index-ai-automated.html (contains the complete, self-contained Neon Affiliate Hub with the live AI Setup Concierge, auto-form prefill, promo code auto-copy, Amazon Associates Store ID zanemarket-20, and dynamic UTM/SubID click attribution).
+Direct Publishing Status: Automated deployment to Vercel/Netlify/GitHub is paused at the Vercel authentication wall (https://vercel.com/dashboard), as hosted browser sign-in is disabled for account security.
+2\. Included AI Automation Features
+AI Setup Concierge & Auto-Form Prefill:
+<!-- end list -->
+Visitors type natural-language goals, budgets, and optional emails (e.g., "aesthetic streaming room under $100, alex@email.com" or pass ?ai=... in social links).
+Automatically filters the catalog, highlights the top matching product cards, copies and pre-fills the matching promo code (SUNSET20, ANKERMAG10, BACKRELIEF, KEYBOARD5, EMBERPRIME, PAWCLEAN), and auto-submits #leadForm when an email is provided.
+<!-- end list -->
+Live Affiliate Attribution (zanemarket-20):
+<!-- end list -->
+Replaces all #partner-\* placeholders with live product URLs from Affiliate Partner Hub - Master Sheet and dynamically appends tag=zanemarket-20, utm_source, utm_medium=affiliate_hub, utm_campaign, and subid.
+<!-- end list -->
+Serverless Webhook Hooks (/api/subscribe & /api/track):
+<!-- end list -->
+Dispatches JSON lead captures and click telemetry to /api/subscribe and /api/track while persisting local state in localStorage.
+3\. Final 2-Minute Go-Live Steps
+Open your GitHub repository (Neon-affiliate-hub) or Vercel/Netlify project dashboard on your device.
+Replace index.html with the newly generated index-ai-automated.html from your Google Drive (renamed to index.html).
+Commit/deploy to trigger production publishing on Vercel or Netlify, then share traffic links using ?utm_source=tiktok\&goal=streaming or ?ai=streaming+under+100.
