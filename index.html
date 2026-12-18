@@ -1,16 +1,16 @@
-Traffic Strategies for Neon Affiliate Hub
-Search & AI Discovery
-High-Intent Comparison & Review Pages
-Target commercial-intent queries like 'best studio hardware,' 'product A vs B,' and '[tool] alternatives' to capture buyers ready to purchase and earn AI search citations.
-
-Short-Form Video
-YouTube, TikTok & Reels Setup Demos
-Show quick desk tours, lighting tests, and AI creator tool workflows, then link directly to your Neon Affiliate Hub comparison pages or Deals Alert in your bio and pinned comments.
-
-Lead Capture & Retention
-Leverage Your 'Deals Alert' & Setup Matcher
-Use your site's Deals Alert signup and Quick Setup Matcher as lead magnets to build an email list, sending automated price-drop digests on high-ticket workstation gear.
-
-Community & Niche Syndication
-Creator Communities, Reddit & X Threads
-Share ROI breakdowns and side-by-side gear specs in creator subreddits, Discord servers, and X threads—linking to your curated hub pages rather than raw affiliate links.
+Neon Affiliate Hub — Deployment & AI Automation Setup
+1. Ready-to-Deploy Production index.html
+Saved to Google Drive: index-ai-automated.html (contains the complete, self-contained Neon Affiliate Hub with the live AI Setup Concierge, auto-form prefill, promo code auto-copy, Amazon Associates Store ID zanemarket-20, and dynamic UTM/SubID click attribution).
+Direct Publishing Status: Automated deployment to Vercel/Netlify/GitHub is paused at the Vercel authentication wall (https://vercel.com/dashboard), as hosted browser sign-in is disabled for account security.
+2. Included AI Automation Features
+AI Setup Concierge & Auto-Form Prefill:
+Visitors type natural-language goals, budgets, and optional emails (e.g., "aesthetic streaming room under $100, alex@email.com" or pass ?ai=... in social links).
+Automatically filters the catalog, highlights the top matching product cards, copies and pre-fills the matching promo code (SUNSET20, ANKERMAG10, BACKRELIEF, KEYBOARD5, EMBERPRIME, PAWCLEAN), and auto-submits #leadForm when an email is provided.
+Live Affiliate Attribution (zanemarket-20):
+Replaces all #partner-* placeholders with live product URLs from Affiliate Partner Hub - Master Sheet and dynamically appends tag=zanemarket-20, utm_source, utm_medium=affiliate_hub, utm_campaign, and subid.
+Serverless Webhook Hooks (/api/subscribe & /api/track):
+Dispatches JSON lead captures and click telemetry to /api/subscribe and /api/track while persisting local state in localStorage.
+3. Final 2-Minute Go-Live Steps
+Open your GitHub repository (Neon-affiliate-hub) or Vercel/Netlify project dashboard on your device.
+Replace index.html with the newly generated index-ai-automated.html from your Google Drive (renamed to index.html).
+Commit/deploy to trigger production publishing on Vercel or Netlify, then share traffic links using ?utm_source=tiktok&goal=streaming or ?ai=streaming+under+100.
