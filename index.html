@@ -1,37 +1,445 @@
-Neon Affiliate Hub — Deployment & AI Automation Setup
-1. Ready-to-Deploy Production index.html
-Saved to Google Drive: index-ai-automated.html (contains the complete, self-contained Neon Affiliate Hub with the live AI Setup Concierge, auto-form prefill, promo code auto-copy, Amazon Associates Store ID zanemarket-20, and dynamic UTM/SubID click attribution).
-Direct Publishing Status: Automated deployment to Vercel/Netlify/GitHub is paused at the Vercel authentication wall (https://vercel.com/dashboard), as hosted browser sign-in is disabled for account security.
-2. Included AI Automation Features
-AI Setup Concierge & Auto-Form Prefill:
-Visitors type natural-language goals, budgets, and optional emails (e.g., "aesthetic streaming room under $100, alex@email.com" or pass ?ai=... in social links).
-Automatically filters the catalog, highlights the top matching product cards, copies and pre-fills the matching promo code (SUNSET20, ANKERMAG10, BACKRELIEF, KEYBOARD5, EMBERPRIME, PAWCLEAN), and auto-submits #leadForm when an email is provided.
-Live Affiliate Attribution (zanemarket-20):
-Replaces all #partner-* placeholders with live product URLs from Affiliate Partner Hub - Master Sheet and dynamically appends tag=zanemarket-20, utm_source, utm_medium=affiliate_hub, utm_campaign, and subid.
-Serverless Webhook Hooks (/api/subscribe & /api/track):
-Dispatches JSON lead captures and click telemetry to /api/subscribe and /api/track while persisting local state in localStorage.
-3. Final 2-Minute Go-Live Steps
-Open your GitHub repository (Neon-affiliate-hub) or Vercel/Netlify project dashboard on your device.
-Replace index.html with the newly generated index-ai-automated.html from your Google Drive (renamed to index.html).
-Commit/deploy to trigger production publishing on Vercel or Netlify, then share traffic links using ?utm_source=tiktok&goal=streaming or ?ai=streaming+under+100.
-Neon Affiliate Hub — Deployment & AI Automation Setup
-1\. Ready-to-Deploy Production index.html
-Saved to Google Drive: index-ai-automated.html (contains the complete, self-contained Neon Affiliate Hub with the live AI Setup Concierge, auto-form prefill, promo code auto-copy, Amazon Associates Store ID zanemarket-20, and dynamic UTM/SubID click attribution).
-Direct Publishing Status: Automated deployment to Vercel/Netlify/GitHub is paused at the Vercel authentication wall (https://vercel.com/dashboard), as hosted browser sign-in is disabled for account security.
-2\. Included AI Automation Features
-AI Setup Concierge & Auto-Form Prefill:
-<!-- end list -->
-Visitors type natural-language goals, budgets, and optional emails (e.g., "aesthetic streaming room under $100, alex@email.com" or pass ?ai=... in social links).
-Automatically filters the catalog, highlights the top matching product cards, copies and pre-fills the matching promo code (SUNSET20, ANKERMAG10, BACKRELIEF, KEYBOARD5, EMBERPRIME, PAWCLEAN), and auto-submits #leadForm when an email is provided.
-<!-- end list -->
-Live Affiliate Attribution (zanemarket-20):
-<!-- end list -->
-Replaces all #partner-\* placeholders with live product URLs from Affiliate Partner Hub - Master Sheet and dynamically appends tag=zanemarket-20, utm_source, utm_medium=affiliate_hub, utm_campaign, and subid.
-<!-- end list -->
-Serverless Webhook Hooks (/api/subscribe & /api/track):
-<!-- end list -->
-Dispatches JSON lead captures and click telemetry to /api/subscribe and /api/track while persisting local state in localStorage.
-3\. Final 2-Minute Go-Live Steps
-Open your GitHub repository (Neon-affiliate-hub) or Vercel/Netlify project dashboard on your device.
-Replace index.html with the newly generated index-ai-automated.html from your Google Drive (renamed to index.html).
-Commit/deploy to trigger production publishing on Vercel or Netlify, then share traffic links using ?utm_source=tiktok\&goal=streaming or ?ai=streaming+under+100.
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Affiliate Hub | High-Performance Creator & Tech Gear</title>
+  <style>
+    :root {
+      --bg: #070812;
+      --surface: #101326;
+      --surface-2: #161a33;
+      --border: #252b52;
+      --cyan: #00f3ff;
+      --pink: #ff2a85;
+      --purple: #8b5cf6;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --green: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #151938, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: inherit; }
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(7, 8, 18, 0.88); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1140px; margin: 0 auto; padding: 0.95rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+    }
+    .brand {
+      font-weight: 800; font-size: 1.25rem;
+      background: linear-gradient(90deg, var(--cyan), var(--pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; align-items: center; gap: 1.25rem; }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--cyan); }
+    .pill-btn {
+      background: var(--surface); border: 1px solid var(--cyan); color: var(--cyan);
+      padding: 0.45rem 0.9rem; border-radius: 999px; font-weight: 600; font-size: 0.85rem;
+    }
+    .pill-btn:hover { background: var(--cyan); color: #05060d; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 3rem 1.5rem; }
+    .hero { text-align: center; padding-top: 4rem; }
+    .eyebrow {
+      display: inline-block; padding: 0.3rem 0.85rem; border-radius: 999px;
+      border: 1px solid rgba(255,42,133,0.45); background: rgba(255,42,133,0.1);
+      color: #ff85ba; font-size: 0.8rem; font-weight: 700; margin-bottom: 1rem;
+    }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; line-height: 1.15; margin-bottom: 1rem; }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--pink));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { max-width: 650px; margin: 0 auto 1.75rem; color: var(--muted); font-size: 1.08rem; }
+    .cta-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.9rem; }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--cyan), #3b82f6); color: #05060d;
+      font-weight: 700; padding: 0.8rem 1.5rem; border-radius: 0.6rem; border: none;
+    }
+    .btn-secondary {
+      background: var(--surface); color: var(--text); font-weight: 600;
+      padding: 0.8rem 1.5rem; border-radius: 0.6rem; border: 1px solid var(--border);
+    }
+    .quiz-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 1rem;
+      padding: 1.75rem; margin-top: 2.5rem; text-align: left;
+    }
+    .quiz-options { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+    .quiz-opt {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 0.6rem 1rem; border-radius: 0.6rem; font-weight: 600;
+    }
+    .quiz-opt.active, .quiz-opt:hover { border-color: var(--pink); color: var(--pink); }
+    .toolbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 1rem; margin-bottom: 1.75rem;
+    }
+    .search-box {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 0.6rem 0.95rem; border-radius: 0.55rem; min-width: 220px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .filter-pill {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 0.45rem 0.85rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600;
+    }
+    .filter-pill.active, .filter-pill:hover { border-color: var(--cyan); color: var(--cyan); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 1.5rem; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 1rem;
+      padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;
+      position: relative;
+    }
+    .card.featured { border-color: var(--pink); box-shadow: 0 0 24px rgba(255,42,133,0.16); }
+    .ribbon {
+      position: absolute; top: -11px; right: 16px;
+      background: linear-gradient(90deg, var(--pink), var(--purple));
+      color: #fff; font-size: 0.72rem; font-weight: 800; padding: 0.2rem 0.65rem; border-radius: 999px;
+    }
+    .meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+    .cat { color: var(--cyan); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; }
+    .price { color: var(--green); font-weight: 800; }
+    .card h3 { font-size: 1.2rem; margin-bottom: 0.45rem; }
+    .card p { color: var(--muted); font-size: 0.93rem; margin-bottom: 1.1rem; }
+    .bullets { list-style: none; margin-bottom: 1.25rem; font-size: 0.86rem; color: #d1d5db; }
+    .bullets li { margin-bottom: 0.3rem; }
+    .card-btns { display: flex; gap: 0.55rem; }
+    .buy-btn {
+      flex: 1; text-align: center; background: linear-gradient(90deg, var(--pink), var(--purple));
+      color: #fff; font-weight: 700; padding: 0.65rem 0.9rem; border-radius: 0.55rem; font-size: 0.9rem;
+    }
+    .sub-btn {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      padding: 0.65rem 0.75rem; border-radius: 0.55rem; font-size: 0.82rem; font-weight: 600;
+    }
+    .sub-btn.saved { border-color: var(--pink); color: var(--pink); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 0.9rem; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    th, td { padding: 0.95rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--cyan); font-size: 0.82rem; text-transform: uppercase; }
+    .lead-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 1rem;
+      padding: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem; align-items: center;
+    }
+    .lead-form { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .lead-form input {
+      flex: 1; min-width: 200px; background: #090b18; border: 1px solid var(--border);
+      color: var(--text); padding: 0.75rem 1rem; border-radius: 0.55rem;
+    }
+    footer { border-top: 1px solid var(--border); padding: 2rem 1.5rem; text-align: center; color: var(--muted); font-size: 0.85rem; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(3,4,10,0.82); display: none;
+      align-items: center; justify-content: center; z-index: 100; padding: 1rem;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: var(--surface); border: 1px solid var(--cyan); border-radius: 1rem;
+      max-width: 520px; width: 100%; padding: 1.5rem;
+    }
+    .toast {
+      position: fixed; bottom: 1.25rem; right: 1.25rem; background: #131836;
+      border: 1px solid var(--cyan); color: var(--text); padding: 0.75rem 1rem;
+      border-radius: 0.6rem; opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 120;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="#" class="brand">NEON AFFILIATE HUB</a>
+      <div class="nav-links">
+        <a href="#products">Top Gear</a>
+        <a href="#compare">Compare</a>
+        <a href="#alerts">Deals Alert</a>
+        <button class="pill-btn" id="savedDrawerBtn" type="button">Saved (<span id="savedCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="container hero">
+      <span class="eyebrow">UPDATED DAILY VIA AUTOMATED PRICE & DEAL PIPELINE</span>
+      <h1>Upgrade Your Setup With <span>Verified Tech Deals</span></h1>
+      <p>Curated high-ticket studio hardware, ergonomic workstations, and AI creator tools—tested for ROI and paired with real-time partner discounts.</p>
+      <div class="cta-row">
+        <a href="#products" class="btn-primary">Browse Best Deals</a>
+        <button class="btn-secondary" id="disclosureBtn" type="button">Affiliate Disclosure</button>
+      </div>
+      <div class="quiz-box">
+        <strong>Quick Setup Matcher: What is your primary goal?</strong>
+        <div class="quiz-options" id="quizOptions">
+          <button class="quiz-opt active" data-goal="all" type="button">All Setups</button>
+          <button class="quiz-opt" data-goal="streaming" type="button">Streaming & Lighting</button>
+          <button class="quiz-opt" data-goal="coding" type="button">Coding & Productivity</button>
+          <button class="quiz-opt" data-goal="ai-tools" type="button">AI Creator Software (Recurring)</button>
+        </div>
+      </div>
+    </section>
+    <section class="container" id="products">
+      <div class="toolbar">
+        <h2>Featured High-Converting Picks</h2>
+        <div style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center;">
+          <input id="searchInput" class="search-box" type="search" placeholder="Filter by keyword..." />
+          <div class="pills" id="categoryPills">
+            <button class="filter-pill active" data-cat="all" type="button">All</button>
+            <button class="filter-pill" data-cat="lighting" type="button">Lighting</button>
+            <button class="filter-pill" data-cat="peripherals" type="button">Peripherals</button>
+            <button class="filter-pill" data-cat="ergonomics" type="button">Ergonomics</button>
+            <button class="filter-pill" data-cat="software" type="button">AI SaaS</button>
+          </div>
+        </div>
+      </div>
+      <div class="grid" id="productGrid"></div>
+    </section>
+    <section class="container" id="compare">
+      <h2 style="margin-bottom:1rem;">Side-by-Side Winner Breakdown</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Best For</th>
+              <th>Est. Price</th>
+              <th>Partner Bonus</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="container" id="alerts">
+      <div class="lead-box">
+        <div>
+          <h2 style="margin-bottom:0.5rem;">Automated Price-Drop & Deal Digest</h2>
+          <p style="color:var(--muted);">Our AI pipeline scans partner feeds every 6 hours and sends instant alerts when top-rated creator gear drops below target price.</p>
+        </div>
+        <form class="lead-form" id="leadForm">
+          <input type="email" id="leadEmail" placeholder="Enter your email for deal alerts" required />
+          <button type="submit" class="btn-primary">Get Alerts</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>© 2026 Neon Affiliate Hub. Affiliate Disclosure: Links marked with rel="sponsored" are partner affiliate links; we may earn a commission on qualifying purchases at no extra cost to you.</p>
+  </footer>
+  <div class="modal-bg" id="modalBg">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.9rem;">
+        <h3 id="modalTitle">Details</h3>
+        <button class="sub-btn" id="closeModalBtn" type="button">Close</button>
+      </div>
+      <div id="modalContent" style="color:var(--muted);"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script>
+    let CATALOG = [
+      {
+        id: "neon-led-pro",
+        name: "Neon LED Rope Light Pro (16.4ft)",
+        category: "lighting",
+        goal: "streaming",
+        badge: "Best Seller",
+        featured: true,
+        price: "$69.99",
+        bonus: "15% Coupon Code: NEON15",
+        summary: "Diffused RGBIC smart neon strip with Matter, Alexa, and real-time audio reactive scenes.",
+        bullets: ["Zero-dot COB silicone diffusion", "Syncs with OBS & music", "2-year warranty"],
+        affiliateUrl: "#partner-neon-led-pro"
+      },
+      {
+        id: "cyber-mech-75",
+        name: "Cyberpunk 75% Gasket Mechanical Keyboard",
+        category: "peripherals",
+        goal: "coding",
+        badge: "Editor's Choice",
+        featured: true,
+        price: "$149.00",
+        bonus: "Free Coiled Aviator Cable",
+        summary: "Hot-swappable tri-mode wireless aluminum keyboard tuned for fast coding and low-latency gaming.",
+        bullets: ["QMK/VIA programmable layers", "4000mAh battery + 2.4GHz dongle", "South-facing per-key RGB"],
+        affiliateUrl: "#partner-cyber-mech-75"
+      },
+      {
+        id: "ergo-studio-chair",
+        name: "Apex Mesh Ergonomic Studio Chair",
+        category: "ergonomics",
+        goal: "coding",
+        badge: "High-Ticket Pick",
+        featured: false,
+        price: "$349.00",
+        bonus: "$50 Instant Checkout Rebate",
+        summary: "Dynamic dual-zone lumbar support and 4D armrests built for 10+ hour desk marathons.",
+        bullets: ["Breathable Korean elastomer mesh", "135-degree synchro-tilt lock", "300 lb rated aluminum base"],
+        affiliateUrl: "#partner-ergo-studio-chair"
+      },
+      {
+        id: "ai-creator-suite",
+        name: "CreatorFlow AI Video & SEO Suite",
+        category: "software",
+        goal: "ai-tools",
+        badge: "30% Recurring Partner",
+        featured: true,
+        price: "$39/mo",
+        bonus: "14-Day Free Pro Trial",
+        summary: "Automates short-form video clipping, thumbnail A/B testing, and affiliate SEO briefs.",
+        bullets: ["1-click viral clip generator", "Automated YouTube & blog SEO", "Commercial license included"],
+        affiliateUrl: "#partner-creatorflow-ai"
+      }
+    ];
+    const state = {
+      category: "all",
+      goal: "all",
+      search: "",
+      saved: JSON.parse(localStorage.getItem("nah_saved") || "[]")
+    };
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+    function openModal(title, html) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalContent").innerHTML = html;
+      document.getElementById("modalBg").classList.add("open");
+    }
+    function trackClick(id, source) {
+      const payload = JSON.stringify({ productId: id, source, ts: Date.now() });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon("/api/track", payload);
+      } else {
+        fetch("/api/track", { method: "POST", headers: { "Content-Type": "application/json" }, body: payload }).catch(() => {});
+      }
+      toast("Redirecting to verified partner deal...");
+    }
+    function toggleSave(id) {
+      const i = state.saved.indexOf(id);
+      if (i >= 0) state.saved.splice(i, 1);
+      else state.saved.push(id);
+      localStorage.setItem("nah_saved", JSON.stringify(state.saved));
+      render();
+      toast(i >= 0 ? "Removed from saved deals" : "Saved to your shortlist");
+    }
+    function render() {
+      document.getElementById("savedCount").textContent = String(state.saved.length);
+      const q = state.search.trim().toLowerCase();
+      const filtered = CATALOG.filter(item => {
+        const okCat = state.category === "all" || item.category === state.category;
+        const okGoal = state.goal === "all" || item.goal === state.goal;
+        const okSearch = !q || item.name.toLowerCase().includes(q) || item.summary.toLowerCase().includes(q);
+        return okCat && okGoal && okSearch;
+      });
+      const grid = document.getElementById("productGrid");
+      grid.innerHTML = filtered.length ? filtered.map(p => `
+        <article class="card ${p.featured ? "featured" : ""}">
+          ${p.badge ? `<span class="ribbon">${p.badge}</span>` : ""}
+          <div>
+            <div class="meta">
+              <span class="cat">${p.category}</span>
+              <span class="price">${p.price}</span>
+            </div>
+            <h3>${p.name}</h3>
+            <p>${p.summary}</p>
+            <ul class="bullets">
+              ${p.bullets.map(b => `<li>✓ ${b}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="card-btns">
+            <a class="buy-btn" href="${p.affiliateUrl}" target="_blank" rel="sponsored nofollow noopener noreferrer"
+               onclick="trackClick('${p.id}', 'grid_cta')">
+              Claim Deal ↗
+            </a>
+            <button class="sub-btn ${state.saved.includes(p.id) ? "saved" : ""}" type="button" onclick="toggleSave('${p.id}')">
+              ${state.saved.includes(p.id) ? "♥ Saved" : "♡ Save"}
+            </button>
+          </div>
+        </article>
+      `).join("") : '<p style="color:var(--muted);">No matching deals found. Reset filters to view all picks.</p>';
+      document.getElementById("compareBody").innerHTML = CATALOG.map(p => `
+        <tr>
+          <td><strong>${p.name}</strong></td>
+          <td>${p.goal}</td>
+          <td style="color:var(--green); font-weight:700;">${p.price}</td>
+          <td>${p.bonus}</td>
+          <td>
+            <a class="buy-btn" style="display:inline-block; padding:0.4rem 0.75rem;"
+               href="${p.affiliateUrl}" target="_blank" rel="sponsored nofollow noopener noreferrer"
+               onclick="trackClick('${p.id}', 'compare_table')">
+              Check Price ↗
+            </a>
+          </td>
+        </tr>
+      `).join("");
+    }
+    document.getElementById("categoryPills").addEventListener("click", e => {
+      const btn = e.target.closest(".filter-pill");
+      if (!btn) return;
+      document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.category = btn.dataset.cat;
+      render();
+    });
+    document.getElementById("quizOptions").addEventListener("click", e => {
+      const btn = e.target.closest(".quiz-opt");
+      if (!btn) return;
+      document.querySelectorAll(".quiz-opt").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.goal = btn.dataset.goal;
+      render();
+    });
+    document.getElementById("searchInput").addEventListener("input", e => {
+      state.search = e.target.value;
+      render();
+    });
+    document.getElementById("savedDrawerBtn").addEventListener("click", () => {
+      const savedItems = CATALOG.filter(p => state.saved.includes(p.id));
+      openModal(`Saved Shortlist (${savedItems.length})`, savedItems.length
+        ? savedItems.map(p => `<div style="display:flex; justify-content:space-between; align-items:center; padding:0.6rem 0; border-bottom:1px solid var(--border);">
+            <div><strong style="color:var(--text);">${p.name}</strong><div>${p.price} • ${p.bonus}</div></div>
+            <a class="buy-btn" style="flex:0 0 auto; padding:0.45rem 0.8rem;" href="${p.affiliateUrl}" target="_blank" rel="sponsored nofollow noopener noreferrer">Go ↗</a>
+          </div>`).join("")
+        : "<p>No deals saved yet. Click Save on any product card to bookmark it.</p>");
+    });
+    document.getElementById("disclosureBtn").addEventListener("click", () => {
+      openModal("Affiliate Disclosure", "<p>Neon Affiliate Hub is reader-supported. When you buy through partner links on our site, we may earn an affiliate commission at zero extra cost to you.</p>");
+    });
+    document.getElementById("leadForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const email = document.getElementById("leadEmail").value.trim();
+      try {
+        await fetch("/api/subscribe", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email })
+        });
+      } catch (_) {}
+      e.target.reset();
+      toast("Subscribed! Watch your inbox for price-drop alerts.");
+    });
+    document.getElementById("closeModalBtn").addEventListener("click", () => document.getElementById("modalBg").classList.remove("open"));
+    document.getElementById("modalBg").addEventListener("click", e => {
+      if (e.target.id === "modalBg") e.target.classList.remove("open");
+    });
+    fetch("./data/products.json").then(r => r.ok ? r.json() : null).then(data => {
+      if (Array.isArray(data) && data.length) { CATALOG = data; render(); }
+    }).catch(() => {});
+    render();
+  </script>
+</body>
+</html>
