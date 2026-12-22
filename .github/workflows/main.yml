@@ -8,20 +8,31 @@ jobs: deploy: runs-on: ubuntu-latest steps: - name: Checkout code uses: actions/
 
 - name: Authenticate to Google Cloud
 
-  uses: google-github-actions/auth@v2
+uses: google-github-actions/auth@v2
 
-  with:
+with:
 
-    credentials_json: ${{ secrets.GCP_SA_KEY }}
+```
+
+credentials\_json: \${{ secrets.GCP\_SA\_KEY }}
+
+```
 
 - name: Set up Cloud SDK
 
-  uses: google-github-actions/setup-gcloud@v2
+uses: google-github-actions/setup-gcloud@v2
 
 - name: Deploy to App Engine / Cloud Run
 
-  run: |
-
-    gcloud app deploy
+run: |
 
 ```
+
+gcloud app deploy
+
+```
+
+```
+
+Project ID: project-27e4f50e-2954-4dbf-a09
+Workload Identity Provider iam.googleapis.com /projects/793186797837 /locations/global/workloadIdentityPools/github-pool/providers/Nicholas zane
